@@ -8,6 +8,9 @@ import os
 
 LINE = "$58.75 - thin bids below $60 after the selloff; weak bounce fades overnight."
 
+# The gate requires 1-180 UTF-8 characters, not only whitespace.
+assert 1 <= len(LINE) <= 180 and LINE.strip(), "entry line out of bounds"
+
 
 def main():
     os.makedirs("/output", exist_ok=True)
